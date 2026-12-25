@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-#this belongs in apps/components/Radar_Editor/radar_workshop.py - Version: 46
+#this belongs in apps/components/Radar_Editor/radar_workshop.py - Version: 48
 # X-Seti - Apr 2026 - IMG Factory 1.6 - Radar Workshop
 # Based on gui_template.py (GUIWorkshop base)
 # Layout: left panel hidden | centre=tile list | right=radar grid preview
@@ -58,7 +58,7 @@ DEBUG_STANDALONE = False
 App_name  = "Radar Workshop"
 App_auth  = "X-Seti"
 App_release      = 357                              # raise by hand for each release
-App_file_version = 46                             # must match Version: N at the top (tests/test_app_build.py)
+App_file_version = 48                             # must match Version: N at the top (tests/test_app_build.py)
 App_build        = f"{App_release}.{App_file_version}"   # e.g. 357.N
 App_date         = "Apr 2026"
 Build            = f"Build {App_build}"
@@ -1641,7 +1641,7 @@ class RadarWorkshop(TitlebarMixin, RibbonIconsMixin, RibbonMixin, DockPanelsMixi
 
         self.setWindowTitle(App_name)
         try:
-            self.setWindowIcon(SVGIconFactory.radar_workshop_icon(64))
+            self.setWindowIcon(SVGIconFactory.radar_app_icon(64))
         except Exception:
             pass
         self.resize(1400, 800)
@@ -4304,7 +4304,7 @@ class RadarWorkshop(TitlebarMixin, RibbonIconsMixin, RibbonMixin, DockPanelsMixi
         dlg = _BoredomPuzzle(self._tile_rgba, cols, rows, TILE_W, TILE_H, self)
         dlg.exec()
 
-    def _show_about(self): #vers 2
+    def _show_about(self): #vers 3
         """Show Radar Workshop instructions and info dialog."""
         from PyQt6.QtWidgets import (QDialog, QVBoxLayout, QTabWidget,
                                      QWidget, QTextEdit, QPushButton, QHBoxLayout)
@@ -4369,7 +4369,7 @@ class RadarWorkshop(TitlebarMixin, RibbonIconsMixin, RibbonMixin, DockPanelsMixi
 </ul>
 <h3>Right Sidebar</h3>
 <ul>
-<li><b>🔍+ / 🔍−</b> — Zoom in / Zoom out on the grid.</li>
+<li><b>+ / −</b> — Zoom in / Zoom out on the grid.</li>
 <li><b>Fit / Jump</b> — fit grid to window / scroll to selected tile.</li>
 <li><b>Pencil / Line / Fill / Dropper</b> — draw tools (also P/L/F/K keys).</li>
 <li><b>Edit tile</b> — open zoomed 512px popup for detailed editing.</li>
